@@ -10,7 +10,7 @@ Spielkonsole aus den 90ern verhält: Spiele stecken als „Cartridge“ auf eine
 starten beim Einschalten sofort. Hier läuft Kazeta selbst vom Stick, und GCompris liegt als
 Cartridge auf einer zweiten Partition desselben Sticks.
 
-**→ [In 3 Schritten zum eigenen Lernstick](#so-kommt-das-system-auf-deinen-stick)**
+**→ [In 2 Schritten zum eigenen Lernstick](#so-kommt-das-system-auf-deinen-stick)**
 
 ![GCompris-Hauptmenü](screenshots/gcompris-hauptmenue.png)
 
@@ -20,7 +20,8 @@ Cartridge auf einer zweiten Partition desselben Sticks.
   Zählen, Rechnen, Lesen, Buchstaben, Uhrzeit, Geografie, Logik, Malen, Musik und den Umgang
   mit Maus und Tastatur.
 - **Ablenkungsfrei und sicher:** Es gibt keinen Browser, keinen App-Store, keine Werbung,
-  kein Netzwerk und keine Konten. Das Kind kann das System nicht „kaputtklicken“, weil
+  kein WLAN und keine Konten. Internet wird nicht gebraucht (nur mit eingestecktem
+  Netzwerkkabel verbindet sich Kazeta von selbst mit dem Netz). Das Kind kann das System nicht „kaputtklicken“, weil
   Kazeta schreibgeschützt ist.
 - **Ohne Installation:** Ein alter Laptop, ein Mini-PC oder der Familienrechner wird nur
   vom Stick gestartet. Die eingebaute Festplatte bleibt unberührt, und ohne Stick startet
@@ -36,7 +37,7 @@ Cartridge auf einer zweiten Partition desselben Sticks.
 
 | Bestandteil | Version | Lizenz |
 |---|---|---|
-| [KazetaOS](https://github.com/kazetaos/kazeta) | 2025.08.21 | MIT (Basis: Arch Linux) |
+| [KazetaOS](https://github.com/kazetaos/kazeta) | 2026.0 | MIT (Basis: Arch Linux) |
 | [GCompris](https://invent.kde.org/education/gcompris) (Linux 64 Bit) | 26.2 | GPL-3.0-or-later |
 | [Kazeta-Linux-Runtime](https://github.com/kazetaos/kazeta/wiki/Runtimes) (umu + Steam Runtime „Sniper“) | 1.0 | siehe Upstream |
 
@@ -49,31 +50,10 @@ Du brauchst nur einen **USB-Stick mit mindestens 32 GB** und das kostenlose Prog
 
 ### Schritt 1: Herunterladen
 
-Öffne die Seite [**Download (Release v1.0)**](https://github.com/jjochum-code/kazeta-gcompris/releases/latest)
-und lade unten bei „Assets“ diese Dateien in denselben Ordner herunter:
+Öffne die Seite [**Download (Release v1.1)**](https://github.com/jjochum-code/kazeta-gcompris/releases/latest)
+und lade unten bei „Assets“ die Datei **`kazeta-gcompris.img.xz`** (etwa 1,5 GB) herunter.
 
-- `kazeta-gcompris.img.xz.part-00`
-- `kazeta-gcompris.img.xz.part-01`
-- `kazeta-gcompris.img.xz.part-02`
-- unter Windows zusätzlich `zusammenfuegen-windows.bat`
-
-Das Image ist in drei Teile gestückelt, weil GitHub keine Dateien über 2 GB erlaubt.
-
-### Schritt 2: Die Teile zu einer Datei zusammenfügen
-
-- **Windows:** Doppelklick auf `zusammenfuegen-windows.bat`. Falls Windows warnt
-  („Der Computer wurde durch Windows geschützt“), auf „Weitere Informationen“ und dann auf
-  „Trotzdem ausführen“ klicken.
-- **Mac oder Linux:** Das Programm „Terminal“ öffnen und eingeben:
-  ```
-  cd ~/Downloads
-  cat kazeta-gcompris.img.xz.part-* > kazeta-gcompris.img.xz
-  ```
-
-Danach liegt im Ordner die Datei **`kazeta-gcompris.img.xz`** (etwa 4,6 GB). Die Teile
-kannst du anschließend löschen.
-
-### Schritt 3: Mit balenaEtcher auf den Stick schreiben
+### Schritt 2: Mit balenaEtcher auf den Stick schreiben
 
 1. [balenaEtcher](https://etcher.balena.io) herunterladen, installieren und starten.
 2. **„Flash from file“** klicken und `kazeta-gcompris.img.xz` auswählen. Entpacken ist
@@ -94,7 +74,7 @@ Fertig! Den Stick abziehen und weiter bei [Benutzung](#benutzung).
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
-cat kazeta-gcompris.img.xz.part-* | xz -dc | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc kazeta-gcompris.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 `/dev/sdX` ist der Stick, vorher mit `lsblk` genau prüfen.
@@ -115,15 +95,20 @@ cat kazeta-gcompris.img.xz.part-* | xz -dc | sudo dd of=/dev/sdX bs=4M conv=fsyn
    | Medion | F10 |
 
 3. GCompris startet automatisch im Vollbild.
-4. Beendet man GCompris, fährt der Rechner herunter. Stick abziehen, und der PC startet
+4. Beendet man GCompris, erscheint der Kazeta-Startbildschirm. Zum **Ausschalten** dort kurz
+   auf den Ein-/Ausschalter des PCs drücken. Danach den Stick abziehen, und der PC startet
    beim nächsten Mal wieder ganz normal.
+
+**GCompris aus Versehen beendet?** Den PC aus- und wieder einschalten. Kazeta startet ein
+beendetes Spiel erst wieder, wenn die Cartridge neu eingesteckt wurde, und die liegt hier auf
+demselben Stick wie das System.
 
 **Der PC startet trotzdem Windows oder meldet einen Fehler?** Dann muss im BIOS/UEFI
 (meist F2 oder Entf direkt nach dem Einschalten) **Secure Boot ausgeschaltet** werden.
 Das ändert nichts an Windows und lässt sich jederzeit wieder einschalten.
 
 Spielstände und Einstellungen speichert Kazeta auf dem Stick (Partition `frzr_root`, unter
-`/var/kazeta/saves`). Jeder Stick merkt sich also den Fortschritt seines Kindes.
+`/var/kazeta/saves`, getrennt nach Profil). Jeder Stick merkt sich also den Fortschritt seines Kindes.
 
 ### Voraussetzungen am PC
 
@@ -134,6 +119,11 @@ Spielstände und Einstellungen speichert Kazeta auf dem Stick (Partition `frzr_r
   etwa 2017 funktioniert in der Regel, ist laut Kazeta aber weniger getestet.
 - Ein Bildschirm. Laptops mit zwei Grafikchips (Hybrid-Grafik) werden nicht unterstützt.
 - Maus oder Touchscreen. GCompris ist für die Maus gemacht, Gamepads sind optional.
+
+### Von v1.0 umsteigen
+
+Beim Beschreiben mit dem neuen Image wird der Stick komplett gelöscht, **auch die Spielstände**.
+Wer v1.0 behalten möchte, muss nichts tun: Die alten Sticks laufen unverändert weiter.
 
 ## Aufbau des Sticks
 
@@ -148,23 +138,25 @@ Kazeta hängt beim Start alle Datenträger unter `/run/media` ein, findet dort d
 
 ## Selbst bauen
 
-Die Skripte in [`scripts/`](scripts) dokumentieren, wie das Image entstanden ist:
+Das komplette Image entsteht mit einem Skript direkt aus den offiziellen Downloads, unter Linux
+oder in einer Linux-VM und ohne USB-Stick:
 
-1. Das [Kazeta-Installations-ISO](https://kazeta.org) auf einen Stick schreiben, davon
-   booten und Kazeta auf einen **zweiten** Stick (Ziel) installieren.
-2. Auf dem Ziel-Stick die Kazeta-Partition verkleinern und dahinter eine ext4-Partition
-   mit dem Namen `gcompris` anlegen. Wichtig: ohne casefold und ohne Leerzeichen im Namen.
-3. Die Cartridge befüllen:
-   [`scripts/build-cart.sh /run/media/$USER/gcompris`](scripts/build-cart.sh).
-   Das Skript lädt GCompris und die Runtime, prüft GPG-Signatur und SHA256 und entpackt
-   GCompris, ohne dessen Installer auszuführen.
-4. Optional ein kompaktes Image erzeugen:
-   [`sudo scripts/make-image.sh /dev/sdX <cart-verzeichnis> <ausgabe>`](scripts/make-image.sh).
-   Das Skript liest den Stick nur, entfernt im Image Spielstände und Logs und verkleinert
-   alles auf 29 GiB.
+```bash
+sudo scripts/build-image.sh <ausgabe-verzeichnis>
+```
 
-Mit `build-cart.sh` lässt sich GCompris auch als normale Cartridge auf einer SD-Karte
-oder einem zweiten Stick für ein fest installiertes Kazeta anlegen.
+[`build-image.sh`](scripts/build-image.sh) lädt das Kazeta-Systemimage, prüft die SHA256-Summe,
+legt die drei Partitionen an und richtet System und Bootloader so ein wie der
+Kazeta-Installer. Die Cartridge befüllt [`build-cart.sh`](scripts/build-cart.sh): Es lädt
+GCompris und die Runtime, prüft GPG-Signatur und SHA256 und entpackt GCompris, ohne dessen
+Installer auszuführen.
+
+Mit `build-cart.sh` allein lässt sich GCompris auch als normale Cartridge auf einer SD-Karte
+oder einem zweiten Stick für ein fest installiertes Kazeta anlegen (ext4, ohne casefold und ohne
+Leerzeichen im Namen).
+
+Das Image von v1.0 wurde noch mit [`make-image.sh`](scripts/make-image.sh) von einem fertig
+installierten Stick abgezogen. Das Skript bleibt für eigene, angepasste Sticks erhalten.
 
 ## Bekannte Einschränkungen
 
