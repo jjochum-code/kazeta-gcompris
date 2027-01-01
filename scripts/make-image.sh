@@ -24,7 +24,7 @@ MNT=$(mktemp -d); LOOPS=()
 cleanup() { umount "$MNT" 2>/dev/null || true; for l in "${LOOPS[@]}"; do losetup -d "$l" 2>/dev/null || true; done; rmdir "$MNT" 2>/dev/null || true; }
 trap cleanup EXIT
 
-P1_START=$(cat /sys/block/${DEV#/dev/}/${DEV#/dev/}1/start); P1_SIZE=$(cat /sys/block/${DEV#/dev/}/${DEV#/dev/}1/size)
+P1_START=$(cat /sys/block/${DEV#/dev/}/${DEV#/dev/}1/start)
 P2_START=$(cat /sys/block/${DEV#/dev/}/${DEV#/dev/}2/start)
 P3_START=$((P2_START + P2_SECTORS))
 TOTAL=$((P3_START + P3_SECTORS + 2048))
