@@ -1,5 +1,8 @@
 # Kazeta + GCompris: Lerncomputer zum Einstecken
 
+[![CI](https://github.com/jjochum-code/kazeta-gcompris/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jjochum-code/kazeta-gcompris/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jjochum-code/kazeta-gcompris/badge)](https://scorecard.dev/viewer/?uri=github.com/jjochum-code/kazeta-gcompris)
+
 Ein USB-Stick, der jeden halbwegs aktuellen PC in eine **Lernkonsole für Kinder** verwandelt:
 einstecken, vom Stick starten, und nach wenigen Sekunden läuft
 [GCompris](https://gcompris.net) im Vollbild, auf Deutsch, ohne Desktop, ohne Internet und ohne
