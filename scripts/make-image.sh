@@ -85,6 +85,6 @@ echo ">> 7/7 Ergebnis"
 mount -o ro "${L}p1" "$MNT"; echo "   Bootloader-Einträge:"; find "$MNT" -name '*.conf' -path '*entries*' -exec sh -c 'echo "   $1"; sed "s/^/     /" "$1"' _ {} \; ; umount "$MNT"
 lsblk -o NAME,SIZE,FSTYPE,LABEL "$L"
 losetup -d "$L"; LOOPS=()
-U=${SUDO_UID:-${PKEXEC_UID:-1000}}; chown "$U:$(id -g "$U")""$IMG" "$OUT/layout.sfdisk"
+U=${SUDO_UID:-${PKEXEC_UID:-1000}}; chown "$U:$(id -g "$U")" "$IMG" "$OUT/layout.sfdisk"
 ls -lsh "$IMG"
 echo ">> Fertig."
